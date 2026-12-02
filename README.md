@@ -1,6 +1,6 @@
 # 🔴 Pokémon't · PokéDex OS
 
-**An interactive fan Pokédex with all 1025 Pokémon.** A single-page site built with HTML, Tailwind CSS and vanilla JavaScript. I made it as a class exercise to practise deploying a site: it is served with Nginx next to [PatataRank](https://github.com/jorgejszp-svg/Page-deployment-practice---deployment) on the same port 80, using name-based virtual hosts.
+**An interactive fan Pokédex with all 1025 Pokémon.** A single-page site built with HTML, Tailwind CSS and vanilla JavaScript. I made it as a class exercise to practise deploying a site: it is served with Nginx next to [PatataRank](https://github.com/jorgejszp-svg/Page-deployment-practice---deployment) on the same port 80, each site under its own path.
 
 **🔗 Live demo:** https://jorgejszp-svg.github.io/Pokemont-deployment-practice/
 
@@ -37,7 +37,11 @@ The page needs an internet connection the first time to download the Pokédex. W
 ## Deployment
 
 - **GitHub Pages** from the `main` branch (live demo above).
-- **Nginx** on an Ubuntu Server VM from `/srv/pokemont`, as a second virtual host on port 80, published with Cloudflare Tunnel.
+- **Nginx** on an Ubuntu Server VM (VirtualBox, NAT with port forwarding 80 → 80). The repo is cloned into `/var/www/pokemont` and served at `http://localhost/pokemont/` from a single site on port 80 that loads one `location` file per web from `/etc/nginx/webs/`. To update it after pushing changes:
+
+```bash
+sudo -u www-data git -C /var/www/pokemont pull
+```
 
 ## Disclaimer
 
